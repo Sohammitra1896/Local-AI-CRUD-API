@@ -1,7 +1,18 @@
+import os
 import requests
+from dotenv import load_dotenv
 
-OLLAMA_URL = "http://192.168.252.1:11434/api/generate"
-MODEL_NAME = "llama3.2:1b"
+load_dotenv()
+
+OLLAMA_URL = os.getenv(
+    "OLLAMA_URL",
+    "http://localhost:11434/api/generate"
+)
+
+MODEL_NAME = os.getenv(
+    "OLLAMA_MODEL",
+    "llama3.2:1b"
+)
 
 
 def ask_ollama(question: str) -> str:
