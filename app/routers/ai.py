@@ -1,7 +1,6 @@
-
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 from datetime import datetime
 
 from app.database import get_db
@@ -21,13 +20,12 @@ class AIResponse(BaseModel):
 
 
 class ConversationResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
     id: int
     question: str
     answer: str
     created_at: datetime
-
-    class Config:
-        from_attributes = True
 
 
 @router.post("/ask", response_model=AIResponse)
